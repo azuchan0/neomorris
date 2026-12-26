@@ -77,4 +77,3 @@ sudo pkill -x wormdemo && rm -f /tmp/wormdemo /tmp/.wormed
 ## Files
 
 - `morris_demo.c` — the worm (single file, no dependencies)
-- `LAB.md` — step-by-step lab construction and demo walkthrough
