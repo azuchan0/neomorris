@@ -1,5 +1,3 @@
-# morris-worm-demo
-
 A Morris-style worm for an educational lab: it scans a /24 for open SSH
 ports, brute-forces weak credentials, copies itself to each victim, and
 forks a bounded set of sleeping children — a modern echo of the 1988
