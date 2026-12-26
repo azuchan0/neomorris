@@ -1,6 +1,6 @@
 A Morris-style worm for an educational lab: it scans a /24 for open SSH
 ports, brute-forces weak credentials, copies itself to each victim, and
-forks a bounded set of sleeping children — a modern echo of the 1988
+forks a bounded set of sleeping children, a modern echo of the 1988
 Morris worm's `fingerd` resource-exhaustion payload.
 
 > ⚠️ **Educational use only.** Run it in your own isolated lab, against
@@ -8,18 +8,18 @@ Morris worm's `fingerd` resource-exhaustion payload.
 
 ## How it works
 
-1. **Scan** — forks one child per host across the target /24, probes port 22
-2. **Brute-force** — tries a small user/password dictionary over SSH
-3. **Infect** — on success, copies itself to `/tmp/wormdemo` via scp and
+1. **Scan** : forks one child per host across the target /24, probes port 22
+2. **Brute-force** : tries a small user/password dictionary over SSH
+3. **Infect** : on success, copies itself to `/tmp/wormdemo` via scp and
    drops a `/tmp/.wormed` marker (anti-reinfection, the fix the original
    worm lacked)
-4. **Payload** — the infected copy runs with `--run` and forks up to 64
+4. **Payload** : the infected copy runs with `--run` and forks up to 64
    sleeping children (bounded Morris-style resource drain)
 
 ## The lab
 
 Four headless Debian 13 VMs under QEMU on Windows, joined by a virtual
-switch (a QEMU process with `-M none` and `hubport` NICs — no host, LAN or
+switch (a QEMU process with `-M none` and `hubport` NICs, no host, LAN or
 internet access on that segment):
 
 | VM | IP | Role |
